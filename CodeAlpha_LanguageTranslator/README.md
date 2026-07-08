@@ -136,13 +136,9 @@ The app runs in debug mode by default during development. For production, set `d
 
 ## 📸 Screenshots
 
-> Add your own screenshots to the `screenshots/` folder and reference them here.
-
-```
-screenshots/
-  ├── light-mode.png
-  ├── dark-mode.png
-  └── mobile-view.png
+<img width="1917" height="1027" alt="image" src="https://github.com/user-attachments/assets/ebfbc1a5-5ae7-40af-a471-3ad6bc450bb8" />
+<img width="1918" height="971" alt="image" src="https://github.com/user-attachments/assets/ae65e464-4c2b-4329-943b-5758de37e777" />
+  
 ```
 
 ---
