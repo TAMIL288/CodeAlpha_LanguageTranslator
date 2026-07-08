@@ -1,0 +1,14 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5af9"/>
+      <stop offset="50%" stop-color="#a15af9"/>
+      <stop offset="100%" stop-color="#ff6fb5"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#bg)"/>
+  <text x="100" y="128" font-family="Poppins, sans-serif" font-size="90" font-weight="700"
+        fill="#ffffff" text-anchor="middle">A</text>
+  <text x="100" y="128" font-family="Poppins, sans-serif" font-size="90" font-weight="700"
+        fill="#ffffff" text-anchor="middle" opacity="0.001">文</text>
+</svg>

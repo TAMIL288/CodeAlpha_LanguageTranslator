@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Translator</title>
+<meta name="description" content="A modern, Google-Translate-style language translation web app built with Flask.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ============ NOTIFICATION TOAST ============ -->
+<div id="toast" class="toast"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-logo">
+      <i class="fa-solid fa-language"></i>
+    </div>
+    <div class="brand-text">
+      <h1>Translator<span> Z</span></h1>
+      <p>Translate instantly, speak fluently</p>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <label class="dark-mode-toggle" title="Toggle Dark Mode">
+      <input type="checkbox" id="darkModeToggle">
+      <span class="toggle-track">
+        <i class="fa-solid fa-sun sun-icon"></i>
+        <i class="fa-solid fa-moon moon-icon"></i>
+        <span class="toggle-thumb"></span>
+      </span>
+    </label>
+  </div>
+</header>
+
+<!-- ============ MAIN CARD ============ -->
+<main class="app-container">
+  <div class="translator-card glass">
+
+    <!-- Language selector bar -->
+    <div class="lang-bar">
+      <div class="lang-select-wrap">
+        <select id="sourceLang" class="lang-select">
+          {% for code, name in languages.items() %}
+            <option value="{{ code }}" {% if code == 'auto' %}selected{% endif %}>
+              {{ flags.get(code, '') }} {{ name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button id="swapBtn" class="swap-btn" title="Swap languages">
+        <i class="fa-solid fa-right-left"></i>
+      </button>
+
+      <div class="lang-select-wrap">
+        <select id="targetLang" class="lang-select">
+          {% for code, name in languages.items() %}
+            {% if code != 'auto' %}
+              <option value="{{ code }}" {% if code == 'ta' %}selected{% endif %}>
+                {{ flags.get(code, '') }} {{ name }}
+              </option>
+            {% endif %}
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Text areas -->
+    <div class="text-panels">
+
+      <!-- Input panel -->
+      <div class="text-panel">
+        <textarea
+          id="inputText"
+          class="text-area"
+          placeholder="Type or paste text here..."
+          maxlength="{{ max_characters }}"
+        ></textarea>
+
+        <div class="panel-footer">
+          <div class="detected-lang" id="detectedLang"></div>
+          <div class="panel-tools">
+            <button class="tool-btn" id="micBtn" title="Speak (Speech to Text)">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+            <button class="tool-btn" id="pasteBtn" title="Paste from clipboard">
+              <i class="fa-solid fa-paste"></i>
+            </button>
+            <button class="tool-btn" id="clearBtn" title="Clear text">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            <span class="char-counter"><span id="charCount">0</span> / {{ max_characters }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider (only visible on desktop) -->
+      <div class="panel-divider"></div>
+
+      <!-- Output panel -->
+      <div class="text-panel">
+        <textarea
+          id="outputText"
+          class="text-area"
+          placeholder="Translation will appear here..."
+          readonly
+        ></textarea>
+
+        <div class="loader-overlay" id="loaderOverlay">
+          <div class="loader"></div>
+          <span>Translating...</span>
+        </div>
+
+        <div class="panel-footer">
+          <div class="output-stats" id="outputStats"></div>
+          <div class="panel-tools">
+            <button class="tool-btn" id="speakBtn" title="Listen">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="tool-btn" id="copyBtn" title="Copy translation">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+            <button class="tool-btn" id="downloadTxtBtn" title="Download as TXT">
+              <i class="fa-solid fa-file-arrow-down"></i>
+            </button>
+            <button class="tool-btn" id="favoriteBtn" title="Save to favorites">
+              <i class="fa-regular fa-star"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio player (hidden until speech is generated) -->
+    <div class="audio-player" id="audioPlayer" hidden>
+      <button id="playPauseBtn" class="tool-btn"><i class="fa-solid fa-play"></i></button>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" title="Volume">
+      <i class="fa-solid fa-volume-low"></i>
+      <a id="downloadAudioBtn" class="tool-btn" title="Download MP3" download>
+        <i class="fa-solid fa-download"></i>
+      </a>
+      <audio id="audioElement"></audio>
+    </div>
+
+    <!-- Translate button -->
+    <div class="action-row">
+      <button id="translateBtn" class="translate-btn">
+        <span class="btn-text"><i class="fa-solid fa-language"></i> Translate</span>
+      </button>
+      <div class="shortcut-hint">
+        <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate &nbsp;•&nbsp; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> to copy
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="app-footer">
+  <p>&copy; <span id="year"></span> Translator Z &mdash; Built with <i class="fa-solid fa-heart"></i> using Flask</p>
+  <p class="footer-sub">Powered by Deep Translator &amp; gTTS &nbsp;|&nbsp; Codealpha Internship Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
