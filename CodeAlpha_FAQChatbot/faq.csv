@@ -1,0 +1,66 @@
+question,answer
+What is Artificial Intelligence?,"Artificial Intelligence (AI) is a branch of computer science focused on building systems that can perform tasks that normally require human intelligence, such as reasoning, learning, perception, and decision-making."
+What is Machine Learning?,Machine Learning is a subset of AI where computers learn patterns from data and improve their performance on a task without being explicitly programmed for every rule.
+What is Deep Learning?,Deep Learning is a subset of Machine Learning that uses multi-layered artificial neural networks to automatically learn complex patterns and representations from large amounts of data.
+What is the difference between AI and Machine Learning?,"AI is the broader concept of machines simulating intelligent behavior, while Machine Learning is a specific approach to achieving AI by having systems learn from data."
+What is Supervised Learning?,"Supervised Learning is a type of Machine Learning where the model is trained on labeled data, meaning each training example is paired with the correct output."
+What is Unsupervised Learning?,Unsupervised Learning is a type of Machine Learning where the model finds hidden patterns or groupings in data that has no labeled outputs.
+What is Reinforcement Learning?,Reinforcement Learning is a type of Machine Learning where an agent learns to make decisions by taking actions in an environment and receiving rewards or penalties.
+What is a Neural Network?,"A Neural Network is a computing system inspired by the human brain, made up of layers of interconnected nodes (neurons) that process and learn from data."
+What is Natural Language Processing?,"Natural Language Processing (NLP) is a field of AI that enables computers to understand, interpret, and generate human language."
+What is Computer Vision?,Computer Vision is a field of AI that enables computers to interpret and understand visual information from images and videos.
+What is overfitting in Machine Learning?,"Overfitting occurs when a model learns the training data too well, including its noise, and performs poorly on new, unseen data."
+What is underfitting in Machine Learning?,"Underfitting occurs when a model is too simple to capture the underlying patterns in the data, resulting in poor performance on both training and test data."
+What is a training dataset?,A training dataset is the portion of data used to teach a Machine Learning model to recognize patterns and make predictions.
+What is a testing dataset?,A testing dataset is a separate portion of data used to evaluate how well a trained model performs on unseen examples.
+What is feature engineering?,"Feature engineering is the process of selecting, transforming, or creating input variables (features) to improve a Machine Learning model's performance."
+What is a confusion matrix?,"A confusion matrix is a table used to evaluate classification models by showing counts of true positives, true negatives, false positives, and false negatives."
+What is cross-validation?,Cross-validation is a technique for assessing how well a model generalizes by splitting data into multiple folds and training and testing on different combinations.
+What is Python?,"Python is a high-level, interpreted programming language known for its simple syntax, readability, and wide use in AI, web development, and automation."
+Why is Python popular for AI and Machine Learning?,"Python is popular for AI and Machine Learning because of its simple syntax and its rich ecosystem of libraries such as NumPy, Pandas, Scikit-learn, TensorFlow, and PyTorch."
+What is a Python list?,"A Python list is an ordered, mutable collection of items that can hold elements of different data types."
+What is a Python dictionary?,A Python dictionary is a collection of key-value pairs that allows fast lookup of values using unique keys.
+What is a Python function?,A Python function is a reusable block of code defined using the def keyword that performs a specific task and can accept inputs and return outputs.
+What is a virtual environment in Python?,A virtual environment is an isolated Python environment that allows you to install packages for a specific project without affecting other projects or the system Python installation.
+What is pip in Python?,"Pip is the package installer for Python, used to install and manage third-party libraries from the Python Package Index (PyPI)."
+What is Flask?,Flask is a lightweight and flexible Python web framework used to build web applications and APIs quickly with minimal boilerplate code.
+Why use Flask for web development?,"Flask is popular because it is simple, lightweight, easy to learn, and gives developers flexibility to structure their application as they prefer."
+What is a Flask route?,A Flask route is a URL pattern bound to a Python function that defines what happens when a user visits that URL.
+What is the difference between GET and POST requests?,"GET requests are used to retrieve data from a server, while POST requests are used to send data to a server, often to create or update resources."
+What is Jinja2 in Flask?,Jinja2 is the default templating engine used by Flask to render dynamic HTML pages by embedding Python-like expressions inside HTML templates.
+How do you run a Flask application?,"You run a Flask application by executing the Python file that creates the Flask app instance, typically using the command python app.py or flask run."
+What is OpenCV?,"OpenCV (Open Source Computer Vision Library) is an open-source library that provides tools for real-time computer vision tasks like image processing, object detection, and facial recognition."
+What programming languages does OpenCV support?,"OpenCV primarily supports Python, C++, and Java, with Python being one of the most popular choices due to its simplicity."
+What is image processing?,"Image processing is a technique used to perform operations on an image to enhance it or extract useful information, such as filtering, edge detection, and transformation."
+What is tokenization in NLP?,"Tokenization is the process of splitting text into smaller units, such as words or sentences, so that it can be analyzed by NLP algorithms."
+What are stopwords in NLP?,"Stopwords are common words like the, is, and, and a that are often removed during text preprocessing because they carry little useful meaning for analysis."
+What is TF-IDF?,TF-IDF (Term Frequency-Inverse Document Frequency) is a numerical statistic that reflects how important a word is to a document relative to a collection of documents.
+What is Cosine Similarity?,"Cosine Similarity is a metric used to measure how similar two text vectors are by calculating the cosine of the angle between them, regardless of their magnitude."
+What is stemming in NLP?,"Stemming is the process of reducing words to their root or base form by removing suffixes, such as converting running to run."
+What is lemmatization in NLP?,"Lemmatization is the process of reducing words to their base dictionary form (lemma) while considering the word's meaning and context, unlike stemming."
+What is a chatbot?,"A chatbot is a software application that uses AI and NLP techniques to simulate conversations with users, answering questions or performing tasks automatically."
+How does an FAQ chatbot work?,An FAQ chatbot works by comparing a user's question to a predefined set of questions using text similarity techniques and returning the most relevant matching answer.
+What is GitHub?,"GitHub is a web-based platform that uses Git for version control, allowing developers to store, manage, and collaborate on code repositories."
+What is Git?,"Git is a distributed version control system that tracks changes to source code over time, allowing multiple developers to collaborate efficiently."
+What is a Git repository?,"A Git repository is a storage location where all files, folders, and the complete history of changes for a project are tracked and stored."
+What is the difference between Git and GitHub?,"Git is the version control software used to track code changes locally, while GitHub is an online platform that hosts Git repositories and enables collaboration."
+How do you clone a GitHub repository?,You can clone a GitHub repository by copying its URL and running the command git clone followed by the repository URL in your terminal.
+What is a commit in Git?,"A commit in Git is a snapshot of changes made to files in a repository, saved with a message describing what was changed."
+What is Data Science?,"Data Science is an interdisciplinary field that uses statistics, programming, and domain knowledge to extract insights and knowledge from structured and unstructured data."
+What is Pandas used for?,"Pandas is a Python library used for data manipulation and analysis, providing powerful data structures like DataFrames to work with structured data."
+What is NumPy used for?,"NumPy is a Python library used for numerical computing, providing support for large multi-dimensional arrays and mathematical functions."
+What is Scikit-learn?,"Scikit-learn is a popular Python library that provides simple and efficient tools for Machine Learning tasks such as classification, regression, clustering, and model evaluation."
+What is data preprocessing?,"Data preprocessing is the process of cleaning, transforming, and organizing raw data into a usable format before feeding it into a Machine Learning model."
+What is a DataFrame?,"A DataFrame is a two-dimensional, table-like data structure in Pandas that allows for easy storage, manipulation, and analysis of labeled data."
+What is CodeAlpha?,"CodeAlpha is an organization that offers virtual internship programs in fields like Artificial Intelligence, Web Development, and Data Science, allowing students to build real-world projects."
+What is the CodeAlpha AI Internship?,"The CodeAlpha AI Internship is a hands-on virtual internship program where interns build practical Artificial Intelligence projects such as chatbots, recommendation systems, and computer vision applications."
+How do I submit a CodeAlpha internship task?,You typically submit a CodeAlpha internship task by uploading your completed project to GitHub and sharing the repository link along with a demonstration video on LinkedIn.
+What are the benefits of a CodeAlpha internship?,"The CodeAlpha internship helps students gain practical, portfolio-worthy project experience, improve their technical skills, and receive a certificate and letter of recommendation upon successful completion."
+What is a variable in programming?,A variable is a named storage location in a program that holds a value which can be changed or referenced throughout the program's execution.
+What is a loop in programming?,"A loop is a programming construct that repeats a block of code multiple times until a specified condition is met, such as a for loop or while loop."
+What is an algorithm?,An algorithm is a step-by-step set of instructions or rules designed to perform a specific task or solve a particular problem.
+What is an API?,An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate and exchange data with each other.
+What is JSON?,"JSON (JavaScript Object Notation) is a lightweight, text-based data format used to store and exchange structured data between systems, commonly used in web APIs."
+What is the difference between a compiler and an interpreter?,"A compiler translates the entire source code into machine code before execution, while an interpreter translates and executes code line by line at runtime."
+What is object-oriented programming?,"Object-oriented programming is a programming paradigm based on the concept of objects, which bundle data and behavior together using classes, inheritance, and polymorphism."
+What is version control?,"Version control is a system that records changes to files over time, allowing developers to track history, collaborate, and revert to previous versions if needed."

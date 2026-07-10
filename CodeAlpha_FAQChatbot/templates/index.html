@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuraFAQ — CodeAlpha AI Chatbot</title>
+<link rel="icon" href="{{ url_for('static', filename='images/bot.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-theme="dark">
+
+  <!-- Ambient neural background canvas -->
+  <canvas id="neural-bg"></canvas>
+
+  <!-- ============== NAVBAR ============== -->
+  <nav class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__orb"></span>
+      <span class="navbar__name">Neura<strong>FAQ</strong></span>
+    </div>
+    <div class="navbar__actions">
+      <button id="theme-toggle" class="icon-btn" title="Toggle dark / light mode" aria-label="Toggle theme">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <a href="#chat-section" class="btn btn--ghost">Open Chat</a>
+    </div>
+  </nav>
+
+  <!-- ============== HERO / LANDING ============== -->
+  <header class="hero">
+    <div class="hero__eyebrow">CodeAlpha · Artificial Intelligence Internship · Task 02</div>
+    <h1 class="hero__title">
+      Ask anything about <span class="grad-text">AI, ML &amp; Python.</span><br>
+      Get matched answers instantly.
+    </h1>
+    <p class="hero__subtitle">
+      NeuraFAQ compares your question against a curated knowledge base using TF-IDF
+      vectorization and cosine similarity — no page reloads, no guesswork, just
+      the closest answer it can find.
+    </p>
+    <div class="hero__cta-row">
+      <a href="#chat-section" class="btn btn--primary">
+        Start chatting
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="hero__stats">
+        <div class="hero__stat"><strong id="stat-count">63</strong><span>FAQ entries loaded</span></div>
+        <div class="hero__stat"><strong>TF‑IDF</strong><span>+ Cosine Similarity</span></div>
+      </div>
+    </div>
+
+    <div class="hero__preview" aria-hidden="true">
+      <div class="preview-bubble preview-bubble--user">How do I run a Flask app?</div>
+      <div class="preview-bubble preview-bubble--bot">
+        Run it with <code>python app.py</code> — Flask starts a local dev server.
+        <span class="preview-confidence">96% match</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== CHAT SECTION ============== -->
+  <main class="chat-section" id="chat-section">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__header">
+        <h2>Try asking</h2>
+        <p>Tap a suggestion or type your own question below.</p>
+      </div>
+      <ul class="suggestion-list" id="suggestion-list">
+        {% for q in sample_questions %}
+        <li><button class="suggestion-chip" data-question="{{ q }}">{{ q }}</button></li>
+        {% endfor %}
+      </ul>
+
+      <div class="sidebar__footer">
+        <button id="download-btn" class="side-btn">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download chat
+        </button>
+        <button id="clear-btn" class="side-btn side-btn--danger">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Clear chat
+        </button>
+      </div>
+    </aside>
+
+    <!-- Chat window -->
+    <section class="chat-window">
+      <div class="chat-window__header">
+        <div class="chat-avatar">
+          <img src="{{ url_for('static', filename='images/bot.png') }}" alt="NeuraFAQ bot avatar">
+          <span class="status-dot"></span>
+        </div>
+        <div>
+          <h3>NeuraFAQ Assistant</h3>
+          <p id="status-text">Online · ready to help</p>
+        </div>
+      </div>
+
+      <div class="chat-window__messages" id="messages" role="log" aria-live="polite">
+        <!-- messages injected by script.js -->
+      </div>
+
+      <div class="typing-indicator" id="typing-indicator" hidden>
+        <img src="{{ url_for('static', filename='images/bot.png') }}" alt="">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <form class="chat-input" id="chat-form" autocomplete="off">
+        <button type="button" id="mic-btn" class="icon-btn" title="Voice input" aria-label="Voice input">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3z" stroke="currentColor" stroke-width="1.7"/><path d="M19 11a7 7 0 01-14 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <input type="text" id="user-input" placeholder="Type your question…" maxlength="300" aria-label="Type your question">
+        <span class="char-counter" id="char-counter">0/300</span>
+        <button type="submit" class="send-btn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M4 12L20 4l-6 16-3-7-7-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the <strong>Artificial Intelligence Internship</strong> Chatbot for FAQs.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
